@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
+<title>Zuno Music</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="splash" class="splash"><div class="splash-brand"><img src="../assets/zuno-icon.png" alt="Zuno"><span>ZUNO</span></div><div class="loader"><i></i></div><p>Setting the mood...</p></div>
+<div id="app" class="app hidden">
+<header class="topbar">
+  <div class="brand"><img src="../assets/zuno-icon.png" alt="Zuno"><span class="brand-word">zuno</span></div>
+  <div class="history-controls"><button class="icon-btn" id="backBtn" title="Back">‹</button><button class="icon-btn" id="forwardBtn" title="Forward">›</button></div>
+  <div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search songs, artists and albums" autocomplete="off"><kbd>Ctrl K</kbd></div>
+  <div class="top-actions"><button class="top-action" data-page="settings">☷ <span>Sound</span></button><button class="top-action" data-page="connect">✣ <span>Connect</span></button><span class="window-version">V1.0</span></div>
+</header>
+<aside class="sidebar">
+  <nav class="nav-list" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home" title="Home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-page="search" title="Search"><span>⌕</span><small>Search</small></button>
+    <button class="nav-item" data-page="listening" title="From your listening"><span>▤</span><small>Listening</small></button>
+    <button class="nav-item" data-page="liked" title="Liked songs"><span>♡</span><small>Liked</small></button>
+    <button class="nav-item" data-page="downloads" title="Downloads"><span>⇩</span><small>Downloads</small></button>
+    <button class="nav-item" data-page="wrapped" title="Your story"><span>✧</span><small>Your story</small></button>
+    <button class="nav-item" data-page="community" title="Community"><span>♧</span><small>Community</small></button>
+    <button class="nav-item" data-page="leaderboard" title="Leaderboard"><span>♜</span><small>Leaderboard</small></button>
+  </nav>
+  <div class="sidebar-bottom"><button class="nav-item" data-page="import" title="Import"><span>⇱</span><small>Import</small></button><button class="nav-item" data-page="settings" title="Settings"><span>⚙</span><small>Settings</small></button></div>
+</aside>
+<main class="main-shell"><div id="pageContent" class="page-content"></div></main>
+<footer class="player">
+  <div class="now-playing"><div class="cover-empty"><span>♫</span></div><div class="track-meta"><strong id="trackTitle">Nothing playing</strong><span id="trackArtist">Your music will appear here</span></div><button class="player-heart" title="Like" disabled>♡</button></div>
+  <div class="playback"><div class="player-controls"><button title="Shuffle" disabled>⤨</button><button title="Previous" disabled>◂</button><button class="play-button" title="Play" disabled>▶</button><button title="Next" disabled>▸</button><button title="Repeat" disabled>↻</button></div><div class="timeline"><span>0:00</span><div class="progress"><i></i></div><span>0:00</span></div></div>
+  <div class="player-tools"><button title="Lyrics" disabled>♬</button><button title="Queue" disabled>☷</button><button title="Full screen" disabled>⛶</button><button title="Volume" disabled>◖</button><div class="volume"><i></i></div></div>
+</footer>
+<div id="toast" class="toast"></div>
+</div>
+<script src="renderer.js"></script>
+</body></html>
