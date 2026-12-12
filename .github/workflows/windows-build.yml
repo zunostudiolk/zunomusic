@@ -6,8 +6,11 @@ on:
     paths:
       - 'src/**'
       - 'assets/**'
+      - 'scripts/**'
       - 'package.json'
       - '.github/workflows/windows-build.yml'
+permissions:
+  contents: read
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -20,6 +23,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Generate Zuno app icons
+        run: npm run build:icons
       - name: Build Windows installer and portable app
         run: npm run dist:win
       - name: Upload Windows builds
