@@ -57,7 +57,7 @@ private fun ZunoApp(context:Context) {
     var songs by remember { mutableStateOf(readSongs(prefs)) }
     var liked by remember { mutableStateOf(prefs.getStringSet("liked", emptySet())?.toSet() ?: emptySet()) }
     var history by remember { mutableStateOf(prefs.getString("history", "")!!.split("|").filter { it.isNotBlank() }) }
-    var playlists by remember { mutableStateOf(prefs.getStringSet("playlists", emptySet())?.toList()?.sorted() ?: emptyList()) }
+    var playlists by remember { mutableStateOf<List<String>>(prefs.getStringSet("playlists", emptySet<String>())?.toList()?.sorted() ?: emptyList<String>()) }
     var page by remember { mutableStateOf("Home") }
     var query by remember { mutableStateOf("") }
     var splash by remember { mutableStateOf(true) }
