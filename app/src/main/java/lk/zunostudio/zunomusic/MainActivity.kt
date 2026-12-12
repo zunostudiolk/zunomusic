@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -206,7 +207,7 @@ private fun play(song:Song,list:List<Song>,player:ExoPlayer,set:(Song)->Unit,rec
     Box(Modifier.size(size.dp).clip(RoundedCornerShape(size.dp*.27f))
         .background(Brush.linearGradient(listOf(Color(0xFF24117F),Color(0xFF42117F),Color(0xFF81156F)))),
         contentAlignment=Alignment.Center) {
-        Text("Z",color=Color.White,fontSize=(size*.6f).sp,fontWeight=FontWeight.Black)
+        androidx.compose.foundation.Image(painterResource(R.drawable.ic_zuno_foreground), contentDescription="Zuno Music", modifier=Modifier.fillMaxSize().padding(size.dp*.18f))
     }
 }
 @Composable private fun Heading(title:String,sub:String) {
