@@ -1,39 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';">
-<title>Zuno Music</title><link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; img-src 'self' data: blob:; media-src 'self' file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.spotify.com https://accounts.spotify.com;"><title>Zuno Music</title><link rel="stylesheet" href="styles.css"></head><body>
 <div id="splash" class="splash" aria-label="Zuno Music"><img src="../assets/zuno-icon.png" alt="Zuno Music"></div>
-<div id="app" class="app hidden">
-<header class="topbar">
-  <div class="brand"><img src="../assets/zuno-icon.png" alt="Zuno"><span class="brand-word">zuno</span></div>
-  <div class="history-controls"><button class="icon-btn" id="backBtn" title="Back">‹</button><button class="icon-btn" id="forwardBtn" title="Forward">›</button></div>
-  <div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search songs, artists and albums" autocomplete="off"><kbd>Ctrl K</kbd></div>
-  <div class="top-actions"><button class="top-action" data-page="settings">☷ <span>Sound</span></button><button class="top-action" data-page="connect">✣ <span>Connect</span></button><span class="window-version">V1.0</span></div>
-</header>
-<aside class="sidebar">
-  <nav class="nav-list" aria-label="Main navigation">
-    <button class="nav-item active" data-page="home" title="Home"><span>⌂</span><small>Home</small></button>
-    <button class="nav-item" data-page="search" title="Search"><span>⌕</span><small>Search</small></button>
-    <button class="nav-item" data-page="listening" title="From your listening"><span>▤</span><small>Listening</small></button>
-    <button class="nav-item" data-page="liked" title="Liked songs"><span>♡</span><small>Liked</small></button>
-    <button class="nav-item" data-page="downloads" title="Downloads"><span>⇩</span><small>Downloads</small></button>
-    <button class="nav-item" data-page="wrapped" title="Your story"><span>✧</span><small>Your story</small></button>
-    <button class="nav-item" data-page="community" title="Community"><span>♧</span><small>Community</small></button>
-    <button class="nav-item" data-page="leaderboard" title="Leaderboard"><span>♜</span><small>Leaderboard</small></button>
-  </nav>
-  <div class="sidebar-bottom"><button class="nav-item" data-page="import" title="Import"><span>⇱</span><small>Import</small></button><button class="nav-item" data-page="settings" title="Settings"><span>⚙</span><small>Settings</small></button></div>
-</aside>
+<div id="app" class="app hidden"><header class="topbar"><div class="brand"><img src="../assets/zuno-icon.png" alt="Zuno"><span class="brand-word">zuno</span></div><div class="history-controls"><button class="icon-btn" id="backBtn">‹</button><button class="icon-btn" id="forwardBtn">›</button></div><div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search your music" autocomplete="off"><kbd>Ctrl K</kbd></div><div class="top-actions"><button class="top-action" data-page="settings">☷ <span>Settings</span></button><button class="top-action" data-page="connect">✣ <span>Spotify</span></button><span class="window-version">V2.4.6</span></div></header>
+<aside class="sidebar"><nav class="nav-list" aria-label="Main navigation"><button class="nav-item active" data-page="home"><span>⌂</span><small>Home</small></button><button class="nav-item" data-page="search"><span>⌕</span><small>Search</small></button><button class="nav-item" data-page="library"><span>▤</span><small>Library</small></button><button class="nav-item" data-page="liked"><span>♡</span><small>Liked</small></button><button class="nav-item" data-page="playlists"><span>▣</span><small>Playlists</small></button><button class="nav-item" data-page="history"><span>◷</span><small>History</small></button><button class="nav-item" data-page="listening"><span>✧</span><small>Your story</small></button><button class="nav-item" data-page="import"><span>⇱</span><small>Import</small></button></nav><div class="sidebar-bottom"><button class="nav-item" data-page="settings"><span>⚙</span><small>Settings</small></button></div></aside>
 <main class="main-shell"><div id="pageContent" class="page-content"></div></main>
-<footer class="player">
-  <div class="now-playing"><div class="cover-empty"><span>♫</span></div><div class="track-meta"><strong id="trackTitle">Nothing playing</strong><span id="trackArtist">Your music will appear here</span></div><button class="player-heart" title="Like" disabled>♡</button></div>
-  <div class="playback"><div class="player-controls"><button title="Shuffle" disabled>⤨</button><button title="Previous" disabled>◂</button><button class="play-button" title="Play" disabled>▶</button><button title="Next" disabled>▸</button><button title="Repeat" disabled>↻</button></div><div class="timeline"><span>0:00</span><div class="progress"><i></i></div><span>0:00</span></div></div>
-  <div class="player-tools"><button title="Lyrics" disabled>♬</button><button title="Queue" disabled>☷</button><button title="Full screen" disabled>⛶</button><button title="Volume" disabled>◖</button><div class="volume"><i></i></div></div>
-</footer>
-<div id="toast" class="toast"></div>
-</div>
-<script src="renderer.js"></script>
-</body></html>
+<footer class="player"><div class="now-playing"><div class="cover-empty"><span>♫</span></div><div class="track-meta"><strong id="trackTitle">Nothing playing</strong><span id="trackArtist">Add music from your device</span></div><button class="player-heart" id="likeCurrent">♡</button></div><div class="playback"><div class="player-controls"><button id="shuffleBtn">⤨</button><button id="prevBtn">◂</button><button class="play-button" id="playBtn" disabled>▶</button><button id="nextBtn">▸</button><button id="repeatBtn">↻</button></div><div class="timeline"><span id="elapsed">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div><div class="player-tools"><button id="queueBtn">☷</button><button id="sleepBtn">◷</button><button id="volumeBtn">◖</button><input id="volumeBar" type="range" min="0" max="1" step=".01" value=".8"></div></footer>
+<div id="toast" class="toast" role="status"></div><input id="audioFiles" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac" multiple hidden><audio id="audio" preload="metadata"></audio></div><script src="renderer.js"></script></body></html>
