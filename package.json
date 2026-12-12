@@ -1,6 +1,6 @@
 {
   "name": "zuno-music",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zuno Music for Windows 11",
   "main": "src/main.js",
   "author": "Zuno Studio",
@@ -11,13 +11,15 @@
     "postinstall": "electron-builder install-app-deps",
     "prestart": "node scripts/build-icons.js",
     "pre-dist:win": "node scripts/build-icons.js",
-    "build:icons": "node scripts/build-icons.js"
+    "build:icons": "node scripts/build-icons.js",
+    "release:win": "electron-builder --win nsis portable --publish always"
   },
   "devDependencies": {
     "electron": "^35.1.5",
     "electron-builder": "^26.0.12",
     "sharp": "^0.33.5",
-    "png-to-ico": "^2.1.8"
+    "png-to-ico": "^2.1.8",
+    "electron-updater": "^6.6.2"
   },
   "build": {
     "appId": "lk.zunostudio.zunomusic",
@@ -59,6 +61,14 @@
     },
     "portable": {
       "artifactName": "Zuno-Music-${version}-portable.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "zunostudiolk",
+        "repo": "zunomusic",
+        "releaseType": "release"
+      }
+    ]
   }
 }
