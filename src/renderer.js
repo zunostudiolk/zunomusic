@@ -41,3 +41,5 @@ window.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{document.getElem
 
 function updateUI(s){const el=document.getElementById('updateStatus');if(!el)return;const dl=document.getElementById('downloadUpdate'),ins=document.getElementById('installUpdate');if(s.status==='checking')el.textContent='Checking for updates…';else if(s.status==='current')el.textContent='You are up to date · '+s.version;else if(s.status==='available'){el.textContent='Version '+s.version+' available. '+(s.releaseNotes||'');dl.hidden=false}else if(s.status==='downloading')el.textContent='Downloading '+s.percent+'% · '+(s.transferred/1048576).toFixed(1)+' / '+(s.total/1048576).toFixed(1)+' MB';else if(s.status==='downloaded'){el.textContent='Update ready · '+s.version;ins.hidden=false}else if(s.status==='error')el.textContent='Update error: '+s.error}
 window.zunoDesktop?.onUpdateStatus(updateUI);
+
+window.addEventListener('DOMContentLoaded',()=>{try{const prefs=JSON.parse(localStorage.getItem('zunoUpdatePrefs')||'{"autoCheck":true}');if(prefs.autoCheck)window.zunoDesktop?.checkUpdates()}catch(e){console.warn('Auto update check unavailable',e)}});
