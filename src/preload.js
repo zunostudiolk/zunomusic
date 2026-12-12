@@ -1,5 +1,2 @@
-const { contextBridge } = require('electron');
-contextBridge.exposeInMainWorld('zunoDesktop', Object.freeze({
-  platform: process.platform,
-  version: '1.0.0'
-}));
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('zunoDesktop',Object.freeze({platform:process.platform,version:'1.0.0',connectSpotify:()=>ipcRenderer.invoke('spotify:connect'),searchSpotify:q=>ipcRenderer.invoke('spotify:search',q),spotifyStatus:()=>ipcRenderer.invoke('spotify:status')}));
