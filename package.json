@@ -8,11 +8,15 @@
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win nsis portable",
-    "postinstall": "electron-builder install-app-deps"
+    "postinstall": "electron-builder install-app-deps",
+    "prestart": "node scripts/build-icons.js",
+    "pre-dist:win": "node scripts/build-icons.js"
   },
   "devDependencies": {
     "electron": "^35.1.5",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "sharp": "^0.33.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "lk.zunostudio.zunomusic",
