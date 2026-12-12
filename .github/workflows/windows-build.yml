@@ -30,7 +30,7 @@ jobs:
       - name: Upload Windows builds
         uses: actions/upload-artifact@v4
         with:
-          name: Zuno-Music-Windows-1.0.0
+          name: Zuno-Music-Windows-2.4.6
           path: dist/*.exe
           if-no-files-found: error
           retention-days: 30
