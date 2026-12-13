@@ -8,7 +8,7 @@ on:
       - 'assets/**'
       - 'scripts/**'
       - 'package.json'
-      - '.github/workflows/windows-build.yml'
+      - '.github/workflows/**'
 permissions:
   contents: read
 jobs:
@@ -23,14 +23,31 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Generate Zuno app icons
+      - name: Generate Windows app icon
         run: npm run build:icons
-      - name: Build Windows installer and portable app
+      - name: Build installer and portable app
         run: npm run dist:win
-      - name: Upload Windows builds
+        env:
+          CSC_LINK: ${{ secrets.WINDOWS_CERTIFICATE }}
+          CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+      - name: Verify build outputs and create SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path dist -Filter *.exe -File
+          if ($files.Count -lt 2) {
+            throw "Expected both the Windows installer and portable executable."
+          }
+          $files | ForEach-Object {
+            $hash = Get-FileHash -Path $_.FullName -Algorithm SHA256
+            "$($hash.Hash.ToLower())  $($_.Name)" | Add-Content -Path dist/SHA256SUMS.txt
+          }
+          Get-Content dist/SHA256SUMS.txt
+      - name: Upload Windows installer and portable build
         uses: actions/upload-artifact@v4
         with:
           name: Zuno-Music-Windows-2.4.6
-          path: dist/*.exe
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
