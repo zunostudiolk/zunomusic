@@ -10,3 +10,17 @@
 /* Zuno Music 2.4.6 */
 .track-list{display:flex;flex-direction:column;gap:5px;margin-top:14px}.track-row{display:flex;align-items:center;gap:13px;padding:9px 12px;border-radius:13px;background:#ffffff03;cursor:pointer;min-height:66px}.track-row:hover{background:#ffffff0b}.track-index{width:22px;text-align:center;color:#918477}.track-info{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}.track-info strong,.track-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-info small{color:var(--muted)}.row-like,.row-play{background:transparent;color:#c8b9aa;font-size:17px;padding:7px}.row-like:hover,.row-play:hover{color:var(--accent)}.playlist-card{display:inline-flex;flex-direction:column;gap:8px;text-align:left;min-width:190px;margin:8px;padding:22px;border-radius:18px;background:#2a2019}.playlist-card small{color:var(--muted)}.settings-card select{min-width:220px;padding:12px 14px;background:#211811;color:#f3eee8;border:1px solid #ffffff17;border-radius:12px}.settings-card label{display:flex;align-items:center;gap:10px;color:#c8bcb0}.section-head{display:flex;align-items:center;justify-content:space-between}.text-btn{background:transparent;color:var(--accent)}.player input[type=range]{accent-color:var(--accent);min-width:0}.timeline input{flex:1}.player-tools input{width:85px;accent-color:var(--accent)}.player-controls button.active{color:var(--accent)}.track-row .mini-cover{width:42px;height:42px;flex:none}.field input{width:100%}
 :root[data-theme=violet]{--accent:#b49aff}.app:has(~.none){}:root[data-theme=ocean]{--accent:#65c8dc}
+
+
+/* Spotify catalogue artwork and explicit empty-library actions */
+.mini-cover{overflow:hidden}
+.mini-cover img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
+.spotify-results{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.spotify-result{display:flex;align-items:center;gap:14px;min-height:74px;padding:10px 13px;border-radius:14px;background:#ffffff06;border:1px solid #ffffff0a}
+.spotify-art{width:54px;height:54px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#2a2019;color:#b99b7b;font-size:23px}
+.spotify-art img{width:100%;height:100%;object-fit:cover}
+.spotify-result-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.spotify-result-info strong,.spotify-result-info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spotify-result-info small{font-size:12px;color:var(--muted)}
+.spotify-badge{font-size:10px;color:#a7cba8;background:#243326;padding:5px 8px;border-radius:20px}
+#homeAdd{margin:0 0 20px}
